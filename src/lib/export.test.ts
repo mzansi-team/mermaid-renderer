@@ -13,9 +13,7 @@ describe('downloadBlob', () => {
 	it('creates an object URL, clicks an anchor, and revokes the URL', () => {
 		const createObjectURL = vi.fn(() => 'blob:mock');
 		const revokeObjectURL = vi.fn();
-		// @ts-expect-error - jsdom stubs
 		URL.createObjectURL = createObjectURL;
-		// @ts-expect-error - jsdom stubs
 		URL.revokeObjectURL = revokeObjectURL;
 
 		const click = vi.fn();
