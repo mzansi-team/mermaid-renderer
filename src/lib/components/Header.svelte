@@ -4,6 +4,7 @@
 	import { codeState } from '$lib/state/code.svelte';
 	import { renderState } from '$lib/state/render.svelte';
 	import { downloadSvg, downloadPng } from '$lib/export';
+	import { themeColorsFor } from '$lib/theme-colors';
 	import { mode, toggleMode } from 'mode-watcher';
 	import { toast } from 'svelte-sonner';
 
@@ -28,10 +29,9 @@
 	async function handleExportPng() {
 		const svg = renderState.svg;
 		if (!svg) return;
-		const isDark = mode.current === 'dark';
-		const background = isDark ? '#0a0a0a' : '#ffffff';
+		const { bg } = themeColorsFor(mode.current === 'dark' ? 'dark' : 'light');
 		try {
-			await downloadPng(svg, background);
+			await downloadPng(svg, bg);
 			toast.success('Exported diagram.png');
 		} catch (err) {
 			toast.error('PNG export failed', {
