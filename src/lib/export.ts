@@ -17,10 +17,9 @@ export async function svgToPng(svg: string, background: string): Promise<Blob> {
 
 	try {
 		const img = await loadImage(url);
-		const dpr = window.devicePixelRatio || 1;
 		const canvas = document.createElement('canvas');
-		canvas.width = img.width * 2 * dpr;
-		canvas.height = img.height * 2 * dpr;
+		canvas.width = img.width * 2;
+		canvas.height = img.height * 2;
 
 		const ctx = canvas.getContext('2d');
 		if (!ctx) throw new Error('Could not acquire 2D canvas context');

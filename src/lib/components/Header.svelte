@@ -56,8 +56,8 @@
 				{/snippet}
 			</DropdownMenu.Trigger>
 			<DropdownMenu.Content align="end">
-				<DropdownMenu.Item onclick={handleExportSvg}>Export as SVG</DropdownMenu.Item>
-				<DropdownMenu.Item onclick={handleExportPng}>Export as PNG</DropdownMenu.Item>
+				<DropdownMenu.Item onclick={handleExportSvg} disabled={!renderState.svg}>Export as SVG</DropdownMenu.Item>
+				<DropdownMenu.Item onclick={handleExportPng} disabled={!renderState.svg}>Export as PNG</DropdownMenu.Item>
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>
 

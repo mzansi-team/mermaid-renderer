@@ -11,9 +11,7 @@
 
 	$effect(() => {
 		const code = codeState.value;
-		// read mode.current to register dependency on theme changes
-		const _currentMode = mode.current;
-		void _currentMode;
+		const isDark = mode.current === 'dark';
 
 		if (debounceTimer) clearTimeout(debounceTimer);
 
@@ -27,8 +25,8 @@
 		debounceTimer = setTimeout(() => {
 			try {
 				const rendered = renderMermaidSVG(code, {
-					bg: 'var(--background)',
-					fg: 'var(--foreground)',
+					bg: isDark ? '#0a0a0a' : '#ffffff',
+					fg: isDark ? '#fafafa' : '#09090b',
 					transparent: true
 				});
 				svg = rendered;
